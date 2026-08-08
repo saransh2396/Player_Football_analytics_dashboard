@@ -1,0 +1,6 @@
+streamlit>=1.61
+pandas
+numpy
+mplsoccer>=1.8
+plotly
+highlight_text
