@@ -130,12 +130,19 @@ def get_comparison_pool(df: pd.DataFrame, pool: str, team_list=None, min_minutes
     return pool_df
 
 
+LOWER_IS_BETTER = {"High_Turnovers_p90", "Possession_Losses_p90"}
+
+
 def compute_percentiles(pool_df: pd.DataFrame, metric_cols: list) -> pd.DataFrame:
     """Add {metric}_pct percentile-rank columns (0-100) computed within pool_df."""
     out = pool_df.copy()
     for col in metric_cols:
         if col in out.columns and out[col].notna().sum() > 1:
-            out[f"{col}_pct"] = out[col].rank(pct=True) * 100
+            out[f"{col}_pct"] = out[col].rank(pct=True, ascending=col not in LOWER_IS_BETTER) * 100
+        elif col in out.columns and out[col].notna().sum() == 1:
+            out[f"{col}_pct"] = np.where(out[col].notna(), 100.0, np.nan)
+        elif col in out.columns and out[col].notna().sum() == 0:
+            out[f"{col}_pct"] = np.nan
         else:
             out[f"{col}_pct"] = 50.0
     return out

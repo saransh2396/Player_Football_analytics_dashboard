@@ -4,3 +4,6 @@ numpy
 mplsoccer>=1.8
 plotly
 highlight_text
+
+pyarrow
+seaborn
